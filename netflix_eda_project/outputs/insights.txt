@@ -1,0 +1,166 @@
+======================================================================
+SECTION 1: LOADING THE DATASET
+======================================================================
+Dataset loaded successfully from: C:\Users\DELL LAPTOP\Downloads\netflix_eda_project\netflix_eda_project\data\netflix_titles.csv
+
+======================================================================
+SECTION 2: INITIAL DATASET INSPECTION
+======================================================================
+
+Dataset shape (rows, columns): (1025, 12)
+
+Column names:
+['show_id', 'type', 'title', 'director', 'cast', 'country', 'date_added', 'release_year', 'rating', 'duration', 'listed_in', 'description']
+
+Dataset info (dtypes & non-null counts):
+  show_id         | non-null:  1025 | dtype: str
+  type            | non-null:  1025 | dtype: str
+  title           | non-null:  1025 | dtype: str
+  director        | non-null:   639 | dtype: str
+  cast            | non-null:   964 | dtype: str
+  country         | non-null:   974 | dtype: str
+  date_added      | non-null:   992 | dtype: str
+  release_year    | non-null:  1025 | dtype: int64
+  rating          | non-null:  1009 | dtype: str
+  duration        | non-null:  1025 | dtype: str
+  listed_in       | non-null:  1025 | dtype: str
+  description     | non-null:  1025 | dtype: str
+
+Descriptive statistics (numeric columns):
+       release_year
+count   1025.000000
+mean    2015.527805
+std        5.752840
+min     1998.000000
+25%     2014.000000
+50%     2018.000000
+75%     2020.000000
+max     2021.000000
+
+Descriptive statistics (categorical columns):
+       show_id   type          title  ...  duration    listed_in                                        description
+count     1025   1025           1025  ...      1025         1025                                               1025
+unique    1025      2            309  ...       128          535                                                  6
+top         s1  Movie  Voyage Voyage  ...  1 Season  TV Comedies  An intimate documentary exploring untold stori...
+freq         1    754             11  ...       128           30                                                176
+
+[4 rows x 11 columns]
+
+Missing values per column (BEFORE cleaning):
+show_id           0
+type              0
+title             0
+director        386
+cast             61
+country          51
+date_added       33
+release_year      0
+rating           16
+duration          0
+listed_in         0
+description       0
+dtype: int64
+
+Number of duplicate rows (BEFORE cleaning): 0
+
+======================================================================
+SECTION 3: DATA CLEANING
+======================================================================
+
+Removed 0 duplicate rows.
+Dropped 33 rows missing 'date_added' (could not be reliably imputed).
+
+Missing values per column (AFTER cleaning):
+show_id         0
+type            0
+title           0
+director        0
+cast            0
+country         0
+date_added      0
+release_year    0
+rating          0
+duration        0
+listed_in       0
+description     0
+dtype: int64
+
+Number of duplicate rows (AFTER cleaning): 0
+
+Final cleaned dataset shape: (992, 12)
+
+======================================================================
+SECTION 4: EXPLORATORY DATA ANALYSIS
+======================================================================
+
+--- Q1: Movies vs TV Shows count ---
+type
+Movie      728
+TV Show    264
+Name: count, dtype: int64
+INSIGHT: Movies make up 73.4% of the catalog vs 26.6% for TV Shows. Netflix's library is movie-heavy, though TV Shows drive strong binge-watch engagement despite being the smaller category.
+
+--- Q2: Top 10 countries producing Netflix content ---
+country
+United States     398
+India             105
+United Kingdom     58
+France             56
+Canada             50
+South Korea        46
+Japan              41
+Spain              41
+Nigeria            39
+Germany            31
+Name: count, dtype: int64
+INSIGHT: 'United States' leads Netflix content production, reflecting Netflix's original roots and biggest subscriber base. The next tier of countries (India, United Kingdom, France) shows Netflix's push into international/local-language content to drive global growth.
+
+--- Q3: Content released by year ---
+release_year
+2012     29
+2013     28
+2014     63
+2015     54
+2016     47
+2017     51
+2018    149
+2019    132
+2020    127
+2021    131
+Name: count, dtype: int64
+INSIGHT: Content output peaked in 2018, with a clear upward trend in more recent years. This mirrors Netflix's real-world content strategy of rapidly scaling original and licensed content after ~2015 to compete for global market share.
+
+--- Q4: Most common genres ---
+listed_in
+TV Comedies           133
+Docuseries            124
+Anime Series          116
+Horror Movies         115
+Reality TV            112
+TV Dramas             112
+Thrillers             111
+Kids' TV              111
+Documentaries         107
+Independent Movies    107
+Name: count, dtype: int64
+INSIGHT: 'TV Comedies' is the most common genre category, showing Netflix's focus on broadly appealing, high-volume content categories rather than niche genres, which typically have far fewer titles.
+
+--- Q5: Rating distribution ---
+rating
+TV-MA    302
+TV-14    231
+TV-PG    112
+R         95
+PG-13     76
+TV-Y7     60
+TV-Y      51
+PG        26
+TV-G      22
+NR        17
+Name: count, dtype: int64
+INSIGHT: 'TV-MA' is the most frequent content rating, and mature-audience ratings (TV-MA/R/NC-17) together make up roughly 40.0% of the catalog, indicating Netflix's library skews toward adult and mature-teen audiences rather than young children's content.
+
+--- Q6: Duration analysis ---
+Movie duration (minutes) - mean: 119.5, median: 117.0, min: 60, max: 180
+TV Show duration (seasons) - mean: 2.0, median: 2.0, most common: 1 season(s)
+INSIGHT: The average Netflix movie runs about 119 minutes, close to typical theatrical length. The vast majority of TV shows have just 1 season, suggesting Netflix hosts many short-run/limited series alongside a smaller set of long-running flagship shows.
